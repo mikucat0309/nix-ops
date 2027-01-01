@@ -27,6 +27,7 @@
     {
       nixosConfigurations = {
         cc-router = mkHost "cc-router";
+        cc-storage = mkHost "cc-storage";
         cc-work = mkHost "cc-work";
       };
     };

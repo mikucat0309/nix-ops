@@ -1,0 +1,13 @@
+{
+	admin off
+}
+
+:80 {
+	reverse_proxy 127.0.0.1:9000 {
+		transport http {
+			compression off
+			# stay below RustFS's 75s idle timeout
+			keepalive 30s
+		}
+	}
+}
