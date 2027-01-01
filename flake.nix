@@ -13,22 +13,21 @@
       disko,
       ...
     }:
+    let
+      mkHost =
+        hostname:
+        nixpkgs.lib.nixosSystem {
+          specialArgs = { inherit inputs; };
+          modules = [
+            disko.nixosModules.disko
+            ./hosts/${hostname}
+          ];
+        };
+    in
     {
       nixosConfigurations = {
-        cc-router = nixpkgs.lib.nixosSystem {
-          specialArgs = { inherit inputs; };
-          modules = [
-            disko.nixosModules.disko
-            ./hosts/cc-router
-          ];
-        };
-        cc-work = nixpkgs.lib.nixosSystem {
-          specialArgs = { inherit inputs; };
-          modules = [
-            disko.nixosModules.disko
-            ./hosts/cc-work
-          ];
-        };
+        cc-router = mkHost "cc-router";
+        cc-work = mkHost "cc-work";
       };
     };
 }

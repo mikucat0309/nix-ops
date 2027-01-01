@@ -1,11 +1,13 @@
 {
   imports = [
-    ./basic.nix
+    ../common/basic.nix
+    ../common/openssh.nix
+    ../common/user.nix
     ./disk.nix
     ./firewall.nix
     ./hardware.nix
     ./network.nix
-    ./openssh.nix
+    ./package.nix
     ./shell.nix
     ./tailscale.nix
     ./yazi.nix

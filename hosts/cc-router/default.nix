@@ -1,13 +1,14 @@
 {
   imports = [
-    ./basic.nix
+    ../common/basic.nix
+    ../common/openssh.nix
+    ../common/minimal.nix
+    ../common/user.nix
     ./disk.nix
     ./firewall.nix
     ./hardware.nix
-    ./minimal.nix
     ./network.nix
     ./openfortivpn.nix
-    ./openssh.nix
     ./tailscale.nix
     ./wireguard.nix
   ];
